@@ -1,0 +1,21 @@
+# What a clone can check: the C engine builds, and the committed pack data
+# is consistent. The self-test needs a reference Libft, which is not in this
+# repository (see README), so it runs locally only.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: make
+      - run: make check
